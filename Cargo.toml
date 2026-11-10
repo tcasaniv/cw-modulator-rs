@@ -1,0 +1,49 @@
+[package]
+name = "cw-modulator"
+version = "0.1.0"
+edition = "2021"
+authors = ["Terry Joel Casani Valencia"]
+description = "High-performance International Morse Code (CW / Continuous Wave) generator and baseband I/Q modulator with raised-cosine anti-click envelope in Rust for SDR"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/tcasaniv/cw-modulator-rs"
+homepage = "https://github.com/tcasaniv/cw-modulator-rs"
+documentation = "https://docs.rs/cw-modulator"
+readme = "README.md"
+keywords = ["morse", "cw", "modulator", "sdr", "ham-radio"]
+categories = ["multimedia::encoding", "science"]
+exclude = [
+    "/.github",
+    "/dist",
+    "*.wav",
+    "*.raw",
+    "*.bin",
+    "*.iq"
+]
+
+[lib]
+name = "cw_modulator"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "cw-cli"
+path = "src/main.rs"
+
+[features]
+default = []
+wasm = ["wasm-bindgen"]
+
+[dependencies]
+hound = "3.5"
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"], optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
